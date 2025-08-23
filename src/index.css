@@ -1,11 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700&display=swap');
 @import "tailwindcss";
+
 
 body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
+  /* font-family: 'Unbounded', sans-serif; */
 }
 /* custom */
-.h_80vh {
-  height: 80vh;
+
+.font_unbounded {
+  font-family: 'Unbounded', sans-serif;
+}
+.clamp {
+  position: relative;
+  z-index: -1
+}
+.yt {
+  z-index: 3
+}
+
+.clamp svg {
+  position: absolute;
+  width: 112%;
+  top: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(2deg);
+  left: -6%;
+}
+.heading {
+  position: relative;
+  z-index: 2;
+  mix-blend-mode: difference;
+  perspective:1000px;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+  transform: rotate(0.1deg);
+}
+.images {
+  z-index: -1
 }
 .banner_after::after {
   content: '';

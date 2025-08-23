@@ -1,17 +1,30 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { SplitText } from "gsap/SplitText";
-export default function Home() {
-  gsap.registerPlugin(useGSAP);
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+// import { ScrollSmoother } from "gsap/ScrollSmoother";
 
-  const container = useRef();
+export default function Home() {
+  gsap.registerPlugin(useGSAP, DrawSVGPlugin, ScrollTrigger);
+
+  // const container = useRef();
+  // const scrollWrapper = useRef();
+  // const scrollContent = useRef();
+  
 
   const bannerRef = useRef(null);
   const highlightRef = useRef(null);
   const highlightTween = useRef();
 
   const { contextSafe } = useGSAP(() => {
+    // ScrollSmoother.create({
+    //   wrapper: scrollWrapper.current,
+    //   content: scrollContent.current,
+    //   smooth: 2, 
+    //   effects: true
+    // });
+
     // timeline 動畫
     const timeline = gsap.timeline({defaults: { opacity: 0, ease: "back.out"}});
       timeline
@@ -28,7 +41,22 @@ export default function Home() {
 
     // highlight hover animation
     highlightTween.current = gsap.to(highlightRef.current, {paused: true, reversed: true, y: -10, duration: 0.2});
-  }, { scope: container})
+    gsap.from('.draw', {
+      drawSVG: "0%",
+      ease: "expo.out",
+      duration: 99,
+      scrollTrigger: {
+        trigger: '.heading',
+        start: "top 30%",
+        end: "+=600",
+        scrub: true,
+        pin: '.pin',
+        pinSpacing: false,
+        markers: true,
+      }
+    })
+
+  })
 
   const playHighlight = contextSafe(() => {
      highlightTween.current[highlightTween.current.reversed() ? "play" : "reverse"]();
@@ -37,24 +65,83 @@ export default function Home() {
 
   return (
     <>
-      <div ref={container} className="bg-white">
-        <div className="relative flex items-end w-full h-[80vh] overflow-hidden bg-[#fcfcfc] banner_after">
-          <img
-            ref={bannerRef}
-            src="/src/assets/banner-omni.png"
-            alt="banner"
-            className="absolute right-0 bottom-0 h-[125%] object-contain"
-          />
-          <div className="relative z-10 px-28 py-20">
-            <h2 className="banner_h2 text-3xl/10 font-bold tracking-wide">
-              Elevate Your Fleet <span ref={highlightRef} className="inline-block text-blue-500 highlight" onMouseEnter={playHighlight} onMouseLeave={playHighlight}>Safety and Efficiency</span> with Real-time <br />
-              AI-Powered Video Telematics
-            </h2>
-            <p className="banner_p mt-4 text-xl">Industry-leading AI and GPS Telematics platform designed for fleet excellence.</p>
-            <button className="banner_btn mt-12 px-4 py-2 bg-blue-600 text-white">
-              Learn More with Demo
-            </button>
+      <div>
+        <div className="bg-white">
+          <div className="relative flex items-end w-full h-[80vh] overflow-hidden bg-[#fcfcfc] banner_after">
+            <img
+              ref={bannerRef}
+              src="/src/assets/banner-omni.png"
+              alt="banner"
+              className="absolute right-0 bottom-0 h-[125%] object-contain"
+            />
+            <div className="relative z-10 px-28 py-20">
+              <h2 className="banner_h2 text-3xl/10 font-bold tracking-wide">
+                Elevate Your Fleet <span ref={highlightRef} className="inline-block text-blue-500 highlight" onMouseEnter={playHighlight} onMouseLeave={playHighlight}>Safety and Efficiency</span> with Real-time <br />
+                AI-Powered Video Telematics
+              </h2>
+              <p className="banner_p mt-4 text-xl">Industry-leading AI and GPS Telematics platform designed for fleet excellence.</p>
+              <button className="banner_btn mt-12 px-4 py-2 bg-blue-600 text-white">
+                Learn More with Demo
+              </button>
+            </div>
           </div>
+          <section className="py-60">
+            <div className="heading">
+              <div className="pin">
+                <p className="relative font_unbounded text-[150px] text-center text-white">
+                  <span className="clamp">Omni
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842.14 500">
+                      <path className="draw" d="M336.2,130.05C261.69,118,16.52,122,20.65,244.29c4.17,123,484.3,299.8,734.57,108.37,244-186.65-337.91-311-546.54-268.47" fill="none" stroke="#8486aa" strokeMiterlimit="10" strokeWidth="8" />
+                    </svg>
+                  </span>
+                  <span className="yt"> your rides</span>
+                </p>
+                {/* <p className="font_unbounded  text-9xl text-center">PROTECT YOUR TRIPS</p> */}
+              </div>
+            </div>
+            <div className="images flex justify-between px-20">
+              <img
+                data-speed="clamp(1.8)"
+                src="https://images.unsplash.com/photo-1543839482-a95d35fc5a77?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cm9hZHN8ZW58MHwxfDB8fHwy"
+                alt=""
+                width='300px'
+                height='30vh'
+                className="object-cover"
+              />
+              {/*https://images.unsplash.com/photo-1541945503710-82ad4425a126?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDIyfHx8ZW58MHx8fHx8  */}
+              <img
+                data-speed="clamp(1.2)"
+                src="https://images.unsplash.com/photo-1548087104-18ec394f3307?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fHRyYWZmaWN8ZW58MHwxfDB8fHwy"
+                alt=""
+                width='300px'
+                height='30vh'
+              />
+              <img
+                data-speed="clamp(1.6)"
+                src="https://images.unsplash.com/photo-1533826418470-0cef7eb8bdaa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dHJhZmZpY3xlbnwwfDF8MHx8fDI%3D"
+                alt=""
+                width='300px'
+                height='30vh'
+              />
+              <img
+                data-speed="clamp(1.8)"
+                src="https://images.unsplash.com/photo-1465925508512-1e7052bb62e6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjR8fHRyYWZmaWN8ZW58MHwxfDB8fHwy"
+                alt=""
+                width='300px'
+                height='30vh'
+              />
+            </div>
+            <div className="h-screen"></div>
+          </section>
+          <section className="h-screen">
+            <div className="max-w-[1250px] mx-auto">
+              <h2 className="text-3xl/10 font-bold tracking-wide">
+                Why Invest in AI?
+              </h2>
+
+              
+            </div>
+          </section>
         </div>
       </div>
     </>

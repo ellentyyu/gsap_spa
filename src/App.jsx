@@ -1,24 +1,51 @@
 // import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { useRef } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import Home from "./pages/Home";
 // import About from "./pages/About";
 // import Projects from "./pages/Projects";
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <nav className="p-4 bg-gray-800 text-white flex gap-4">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/projects">Projects</Link>
-      </nav>
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+  const scrollWrapper = useRef();
+  const scrollContent = useRef();
+  useGSAP(() => {
+    ScrollSmoother.create({
+      wrapper: scrollWrapper.current,
+      content: scrollContent.current,
+      smooth: 2, 
+      effects: true
+    });
 
+  })
+  return (
+    <div ref={scrollWrapper}>
+      <div ref={scrollContent}>
+    <BrowserRouter>
+    <div className="w-full fixed z-10 bg-white">
+      <div className="max-w-[1200px] mx-auto">
+        <nav className="p-4 text-blue-950 font-bold flex gap-4 justify-between items-center">
+          <img src="/src/assets/omni_logo.png" alt="" width='200px' height='100px'/>
+          <div className="flex gap-8">
+            <Link to="/">Home</Link>
+            <Link to="/about">About</Link>
+            <Link to="/projects">Projects</Link>
+          </div>
+        </nav>
+      </div>
+    </div>
       <Routes>
         <Route path="/" element={<Home />} />
         {/* <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Projects />} /> */}
       </Routes>
     </BrowserRouter>
+    </div>
+    </div>
   );
 }
 
