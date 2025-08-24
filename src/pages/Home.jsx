@@ -16,6 +16,8 @@ export default function Home() {
   const bannerRef = useRef(null);
   const highlightRef = useRef(null);
   const highlightTween = useRef();
+  const holeRef = useRef(null);
+  const eyeRef = useRef(null);
 
   const { contextSafe } = useGSAP(() => {
     // ScrollSmoother.create({
@@ -54,7 +56,27 @@ export default function Home() {
         pinSpacing: false,
         markers: true,
       }
-    })
+    });
+
+    gsap.set(eyeRef.current, {y: 130})
+    const eyeTimeline = gsap.timeline({
+      // repeat: -1,
+      // yoyo: true,
+      // repeatDelay: 0.5,
+      scrollTrigger: {
+        trigger: '.demo',
+        start: "top 30%",
+        // end: "+=600",
+        // scrub: true,
+        // pin: '.pin',
+        // pinSpacing: false,
+        markers: true,
+      }});
+
+    eyeTimeline
+      .from(holeRef.current, {scale:0, repeat: 1, yoyo:true, duration: 2})
+      .to(eyeRef.current, {y:-175, duration: 2}, 0.5)
+      .fromTo(eyeRef.current, {y:-175} ,{y:0, ease:"power1.in", duration: 2}, '>')
 
   })
 
@@ -85,6 +107,25 @@ export default function Home() {
               </button>
             </div>
           </div>
+          <section className="h-screen py-25">
+            <div className="max-w-[1250px] mx-auto">
+              <div className="flex">
+                <div>
+                  <h2 className="text-3xl/10 font-bold tracking-wide">
+                    Why Invest in AI?
+                  </h2>
+                </div>
+               
+                <div className="relative demo">
+                  <div ref={holeRef} className="hole"></div>
+                  
+                  <div className="relative hermanWrapper">
+                    <img ref={eyeRef} className="herman" src="/src/assets/omnieyes_logo.svg" alt="" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
           <section className="py-60">
             <div className="heading">
               <div className="pin">
@@ -133,15 +174,7 @@ export default function Home() {
             </div>
             <div className="h-screen"></div>
           </section>
-          <section className="h-screen">
-            <div className="max-w-[1250px] mx-auto">
-              <h2 className="text-3xl/10 font-bold tracking-wide">
-                Why Invest in AI?
-              </h2>
-
-              
-            </div>
-          </section>
+         
         </div>
       </div>
     </>
