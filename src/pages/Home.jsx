@@ -18,6 +18,8 @@ export default function Home() {
   const highlightTween = useRef();
   const holeRef = useRef(null);
   const eyeRef = useRef(null);
+  const eyeTimeline = useRef(null);
+  const shadowRef = useRef(null);
 
   const { contextSafe } = useGSAP(() => {
     // ScrollSmoother.create({
@@ -55,35 +57,35 @@ export default function Home() {
         scrub: true,
         pin: '.pin',
         pinSpacing: false,
-        markers: true,
+        // markers: true, // markers are here!
       }
     });
 
-    gsap.set(eyeRef.current, {y: 130})
-    const eyeTimeline = gsap.timeline({
-      // repeat: -1,
-      // yoyo: true,
-      // repeatDelay: 0.5,
-      scrollTrigger: {
-        trigger: '.demo',
-        start: "top 30%",
-        // end: "+=600",
-        // scrub: true,
-        // pin: '.pin',
-        // pinSpacing: false,
-        markers: true,
-      }});
+    gsap.set(eyeRef.current, {opacity: 0})
+    eyeTimeline.current = gsap.timeline({
+      repeat: -1,
+      yoyo: true,
+      repeatDelay: 0.3,
+      paused: true
+    });
 
-    eyeTimeline
-      .from(holeRef.current, {scale:0, repeat: 1, yoyo:true, duration: 2})
-      .to(eyeRef.current, {y:-175, duration: 2}, 0.5)
-      .fromTo(eyeRef.current, {y:-175} ,{y:0, ease:"power1.in", duration: 2}, '>')
-
+    eyeTimeline.current
+      .from(holeRef.current, {scale:0, repeat: 1, yoyo:true, duration: 0.8})
+      .set(eyeRef.current, {opacity: 1, y: 120}, '<')
+      .fromTo(eyeRef.current,{y: 120, scaleY: 1.7}, {y: -175, scaleY: 1, duration: 0.8}, 0.4)
+      .fromTo(eyeRef.current, {y:- 175} ,{y: -5, ease:"power1.in", duration: 0.8}, '>')
+      .fromTo(eyeRef.current, {scaleY: 1, scaleX: 1}, {scaleY: 0.8, scaleX: 1.2, duration: 0.3, transformOrigin: '50% 100%', repeat: 1, yoyo: true})
+      .to(shadowRef.current, {opacity: 1, duration: 0.4}, 0.7)
+      .to(shadowRef.current, {scaleX: 0.7, ease:"power1.in"}, '>')
   })
 
   const playHighlight = contextSafe(() => {
      highlightTween.current[highlightTween.current.reversed() ? "play" : "reverse"]();
-    //highlightTween.current.play();
+  });
+
+  const togglePlay = contextSafe(() => {
+    if (eyeTimeline.current.paused()) eyeTimeline.current.play();
+    else eyeTimeline.current.pause();
   });
 
   return (
@@ -110,7 +112,7 @@ export default function Home() {
           </div>
           <section className="h-screen py-25">
             <div className="max-w-[1250px] mx-auto">
-              <h2 className="ai_h2 mb-18 text-3xl/10 font-bold tracking-wide">
+              <h2 className="ai_h2 mb-18 text-3xl/10 font-bold tracking-wide" onClick={togglePlay}>
                 Why Invest in AI?
               </h2>
               <div className="flex justify-between">
@@ -132,6 +134,7 @@ export default function Home() {
 
                 <div className="w-[45%]">
                   <div className="relative demo">
+                    <div ref={shadowRef} className="custom_shadow"></div>
                     <div ref={holeRef} className="hole"></div>
                     
                     <div className="relative hermanWrapper">
@@ -143,7 +146,7 @@ export default function Home() {
               </div>
             </div>
           </section>
-          <section className="py-60">
+          <section className="py-40">
             <div className="heading">
               <div className="pin">
                 <p className="relative font_unbounded text-[150px] text-center text-white">
@@ -189,7 +192,7 @@ export default function Home() {
                 height='30vh'
               />
             </div>
-            <div className="h-screen"></div>
+            <div className="h-[800px]"></div>
           </section>
          
         </div>
