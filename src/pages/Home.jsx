@@ -40,6 +40,7 @@ export default function Home() {
       .from('.banner_h2', { x: -80, duration: 1}, '<+0.3')
       .from('.banner_p', { y: 50 }, '-=0.2')
       .from('.banner_btn', { y: 100 }, '-=0.4')
+      .from('.ai_h2', {x: -30})
 
     // highlight hover animation
     highlightTween.current = gsap.to(highlightRef.current, {paused: true, reversed: true, y: -10, duration: 0.2});
@@ -109,20 +110,36 @@ export default function Home() {
           </div>
           <section className="h-screen py-25">
             <div className="max-w-[1250px] mx-auto">
-              <div className="flex">
-                <div>
-                  <h2 className="text-3xl/10 font-bold tracking-wide">
-                    Why Invest in AI?
-                  </h2>
-                </div>
-               
-                <div className="relative demo">
-                  <div ref={holeRef} className="hole"></div>
+              <h2 className="ai_h2 mb-18 text-3xl/10 font-bold tracking-wide">
+                Why Invest in AI?
+              </h2>
+              <div className="flex justify-between">
+                <div className="w-[45%]">
+                  <div className="mb-15">
+                    <h3 className="relative mb-5 pl-5 text-xl font-bold ai_title_before">Reduce Fleet Costs</h3>
+                    <p className="text-lg">AI monitors dangerous driving behaviors and records videos that serve as valuable training materials for fleet education, helping to reduce training and liability costs.</p>
+                  </div>
+                  <div className="mb-15">
+                    <h3 className="relative mb-5 pl-5 text-xl font-bold ai_title_before">Reduce Fleet Costs</h3>
+                    <p className="text-lg">AI monitors dangerous driving behaviors and records videos that serve as valuable training materials for fleet education, helping to reduce training and liability costs.</p>
+                  </div>
+                  <div className="mb-15">
+                    <h3 className="relative mb-5 pl-5 text-xl font-bold ai_title_before">Reduce Fleet Costs</h3>
+                    <p className="text-lg">AI monitors dangerous driving behaviors and records videos that serve as valuable training materials for fleet education, helping to reduce training and liability costs.</p>
+                  </div>
                   
-                  <div className="relative hermanWrapper">
-                    <img ref={eyeRef} className="herman" src="/src/assets/omnieyes_logo.svg" alt="" />
+                </div>
+
+                <div className="w-[45%]">
+                  <div className="relative demo">
+                    <div ref={holeRef} className="hole"></div>
+                    
+                    <div className="relative hermanWrapper">
+                      <img ref={eyeRef} className="herman" src="/src/assets/omnieyes_logo.svg" alt="" />
+                    </div>
                   </div>
                 </div>
+                
               </div>
             </div>
           </section>

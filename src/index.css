@@ -52,10 +52,25 @@ body {
   pointer-events: none;
 }
 
+.ai_title_before::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 100%;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  visibility: visible;
+  z-index: 2;
+  background: blue;
+  pointer-events: none;
+}
+
 .demo {
 	border:1px solid grey;
 	width: 400px;
 	height: 400px;
+  margin: 0 auto;
 	background:#d6deff;
 }
 
